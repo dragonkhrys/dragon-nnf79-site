@@ -16,7 +16,7 @@ document.addEventListener("keydown", function (e) {
 
 const music = document.getElementById("bg-music");
 const toggle = document.getElementById("music-toggle");
-const musicIcon = document.getElementById("music-icon");
+const musicLabel = document.getElementById("music-label");
 const flameTrail = document.getElementById("flame-trail");
 
 let playing = false;
@@ -24,13 +24,13 @@ let playing = false;
 function setMusicState(isPlaying) {
   playing = isPlaying;
 
-  if (musicIcon) {
-    musicIcon.src = isPlaying ? "assets/music-on.png" : "assets/music-off.png";
-    musicIcon.alt = isPlaying ? "Musica accesa" : "Musica spenta";
+  if (musicLabel) {
+    musicLabel.textContent = isPlaying ? "On" : "Off";
   }
 
   if (toggle) {
     toggle.classList.toggle("is-on", isPlaying);
+    toggle.setAttribute("aria-pressed", String(isPlaying));
   }
 }
 
@@ -47,7 +47,7 @@ async function tryAutoplay() {
   }
 }
 
-if (music && toggle && musicIcon) {
+if (music && toggle) {
   toggle.addEventListener("click", async function () {
     try {
       if (!playing) {
@@ -77,15 +77,8 @@ function updateHudDateTime() {
   const hudDate = document.getElementById("hud-date");
   const hudTime = document.getElementById("hud-time");
 
-  if (hudDate) hudDate.textContent = `${day}/${month}/${year}`;
+  if (hudDate) hudDate.textContent = `${day}.${month}.${year}`;
   if (hudTime) hudTime.textContent = `${hours}:${minutes}`;
-}
-
-function initHudCount() {
-  const hudCount = document.getElementById("hud-count");
-  if (hudCount) {
-    hudCount.textContent = "VISITE OGGI: --";
-  }
 }
 
 async function updateVisitorCount() {
@@ -97,13 +90,13 @@ async function updateVisitorCount() {
     const data = await res.json();
 
     if (typeof data.count === "number") {
-      hudCount.textContent = `VISITE OGGI: ${data.count}`;
+      hudCount.textContent = `${data.count} visite oggi`;
     } else {
-      hudCount.textContent = "VISITE OGGI: --";
+      hudCount.textContent = "-- visite oggi";
     }
   } catch (err) {
     console.error("Errore count:", err);
-    hudCount.textContent = "VISITE OGGI: --";
+    hudCount.textContent = "-- visite oggi";
   }
 }
 
@@ -153,7 +146,6 @@ document.addEventListener("mousemove", function (e) {
 window.addEventListener("load", function () {
   tryAutoplay();
   updateHudDateTime();
-  initHudCount();
   updateVisitorCount();
   setInterval(updateHudDateTime, 1000);
 });
