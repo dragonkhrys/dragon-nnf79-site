@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>dragon_nnf79 — Link</title>
   <meta name="description" content="Hub ufficiale — Instagram, TikTok, Discord e Steam">
 
@@ -20,95 +20,75 @@
 
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
-  <meta name="theme-color" content="#180404">
+  <meta name="theme-color" content="#050203">
+
+  <link rel="preload" as="image" href="assets/background.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&display=swap">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <div class="bg-overlay"></div>
-  <div id="flame-trail"></div>
-
-  <div class="hud-info">
-    <div id="hud-date">GG/MM/AAAA</div>
-    <div id="hud-time">00:00</div>
-    <div id="hud-count">VISITE OGGI: --</div>
+  <div class="bg" aria-hidden="true">
+    <div class="bg-img"></div>
+    <div class="bg-glow"></div>
+    <div class="bg-scrim"></div>
   </div>
+  <div id="flame-trail" aria-hidden="true"></div>
 
-  <main class="wrap">
-    <div class="container">
-      <section class="card">
-        <div class="profileBox">
-          <img class="logo" src="assets/logo.png" alt="Logo dragon_nnf79">
-          <div class="profileText">
-            <img class="title-logo" src="assets/titolo.png" alt="Dragon_nnf79">
-            <p class="hub-title">
-              <span class="diamond">◆</span>
-              <span class="hub-text">Hub ufficiale</span>
-              <span class="diamond">◆</span>
-            </p>
-          </div>
-        </div>
+  <header class="topbar">
+    <h1 class="brand">Dragon_nnf79 <span class="sep">//</span> Hub<span class="brand-long"> ufficiale</span></h1>
 
-        <div class="links">
-          <a class="btn" href="https://www.instagram.com/dragon_nnf.79/" target="_blank" rel="noopener">
-            <div class="left">
-              <div class="ic"><img src="assets/instagram.png" alt="Instagram"></div>
-              <div class="label">
-                <b>Instagram</b>
-                <span>Profilo Ufficiale</span>
-              </div>
-            </div>
-            <div class="arrow">→</div>
-          </a>
-
-          <a class="btn" href="https://www.tiktok.com/@dragon_nnf79" target="_blank" rel="noopener">
-            <div class="left">
-              <div class="ic"><img src="assets/tiktok.png" alt="TikTok"></div>
-              <div class="label">
-                <b>TikTok</b>
-                <span>Profilo Ufficiale</span>
-              </div>
-            </div>
-            <div class="arrow">→</div>
-          </a>
-
-          <a class="btn" href="https://discordapp.com/users/888352856887939082" target="_blank" rel="noopener">
-            <div class="left">
-              <div class="ic"><img src="assets/discord.png" alt="Discord"></div>
-              <div class="label">
-                <b>Discord</b>
-                <span>Profilo Ufficiale</span>
-              </div>
-            </div>
-            <div class="arrow">→</div>
-          </a>
-
-          <a class="btn" href="https://steamcommunity.com/profiles/76561198851011577/" target="_blank" rel="noopener">
-            <div class="left">
-              <div class="ic"><img src="assets/steam.png" alt="Steam"></div>
-              <div class="label">
-                <b>Steam</b>
-                <span>Profilo Ufficiale</span>
-              </div>
-            </div>
-            <div class="arrow">→</div>
-          </a>
-        </div>
-
-        <footer>© <span id="y"></span> Dragon_nnf79. Tutti i diritti riservati.</footer>
-      </section>
+    <div class="meta">
+      <span id="hud-date">--.--.----</span>
+      <i></i>
+      <span id="hud-time">--:--</span>
+      <i></i>
+      <span id="hud-count">-- visite oggi</span>
     </div>
+
+    <button id="music-toggle" class="music-toggle" type="button" aria-pressed="false" aria-label="Attiva o disattiva musica">
+      <span class="bars" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span id="music-label">Off</span>
+    </button>
+  </header>
+
+  <main class="stage">
+    <p class="hint"><span>Scegli una destinazione</span></p>
+
+    <nav class="dock" aria-label="Profili ufficiali">
+      <a class="tile" style="--i:0" href="https://www.instagram.com/dragon_nnf.79/" target="_blank" rel="noopener">
+        <img class="tile-ico" src="assets/instagram.png" alt="" width="468" height="466">
+        <span class="tile-text"><b>Instagram</b><small>@dragon_nnf.79</small></span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+
+      <a class="tile" style="--i:1" href="https://www.tiktok.com/@dragon_nnf79" target="_blank" rel="noopener">
+        <img class="tile-ico" src="assets/tiktok.png" alt="" width="381" height="383">
+        <span class="tile-text"><b>TikTok</b><small>@dragon_nnf79</small></span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+
+      <a class="tile" style="--i:2" href="https://discordapp.com/users/888352856887939082" target="_blank" rel="noopener">
+        <img class="tile-ico" src="assets/discord.png" alt="" width="710" height="711">
+        <span class="tile-text"><b>Discord</b><small>Profilo</small></span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+
+      <a class="tile" style="--i:3" href="https://steamcommunity.com/profiles/76561198851011577/" target="_blank" rel="noopener">
+        <img class="tile-ico" src="assets/steam.png" alt="" width="960" height="960">
+        <span class="tile-text"><b>Steam</b><small>Profilo</small></span>
+        <svg class="tile-arrow" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg>
+      </a>
+    </nav>
   </main>
+
+  <footer>© <span id="y"></span> Dragon_nnf79. Tutti i diritti riservati.</footer>
 
   <audio id="bg-music" loop autoplay>
     <source src="assets/music.mp3" type="audio/mpeg">
   </audio>
-
-  <button id="music-toggle" class="music-toggle" aria-label="Attiva o disattiva musica">
-    <span class="music-shell">
-      <img id="music-icon" src="assets/music-off.png" alt="Musica spenta">
-    </span>
-  </button>
 
   <script src="js/main.js"></script>
 </body>
